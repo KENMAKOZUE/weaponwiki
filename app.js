@@ -35,9 +35,8 @@ const isHttp = (url) => typeof url === 'string' && /^https?:\/\//.test(url);
 
 function figure(image) {
     const caption = image.caption ? `<figcaption>${esc(image.caption)}</figcaption>` : '';
-    return `<figure><a href="${esc(image.url)}" target="_blank" rel="noopener">`
-        + `<img src="${esc(image.url)}" alt="${esc(image.caption || 'Иллюстрация')}" loading="lazy" decoding="async">`
-        + `</a>${caption}</figure>`;
+    return `<figure><img src="${esc(image.url)}" alt="${esc(image.caption || 'Иллюстрация')}" loading="lazy" decoding="async">`
+        + `${caption}</figure>`;
 }
 
 /* Разметка статей: ## заголовок, ### подзаголовок, **жирный**, "- " и "-- " списки,
